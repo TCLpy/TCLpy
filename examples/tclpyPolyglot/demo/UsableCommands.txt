@@ -1,0 +1,17 @@
+py_exec "import os; os.system('CLS')"   win
+py_exec "import os; os.system('clear')"   nix 
+
+query_comments platform youtube
+query_comments top 8
+query_comments questions
+lua_scan {%u%u%u%u%u+}
+corpus_stats
+query_comments questions
+query_comments platform youtube
+lua_scan {%?%?}
+lua_scan {%d+,%d+}
+
+query_comments search fasting
+query_comments search isometric
+lua_scan {%d+/%d+}
+
