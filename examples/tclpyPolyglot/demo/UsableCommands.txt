@@ -1,5 +1,5 @@
-py_exec "import os; os.system('CLS')"   win
-py_exec "import os; os.system('clear')"   nix 
+py_exec "import os; os.system('CLS')"   # win
+py_exec "import os; os.system('clear')" #  nix 
 
 query_comments platform youtube
 query_comments top 8
