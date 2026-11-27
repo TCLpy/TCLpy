@@ -15,3 +15,13 @@ query_comments search fasting
 query_comments search isometric
 lua_scan {%d+/%d+}
 
+# access hy for data search
+proc py_quote {s} {
+    set esc [string map {\\ \\\\ \" \\\" \n \\n \r \\r} $s]
+    return "\"$esc\""
+}
+
+proc hy_eval {hy_code {ns scraper_ns}} {
+    set py_call "eval_hy([py_quote $hy_code], ensure_module([py_quote $ns]))"
+    py_eval $py_call
+}
