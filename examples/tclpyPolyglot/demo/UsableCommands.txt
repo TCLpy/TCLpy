@@ -1,6 +1,8 @@
-py_exec "import os; os.system('CLS')"   # win
-py_exec "import os; os.system('clear')" #  nix 
+py_exec "import os; os.system('CLS')"   
+py_exec "import os; os.system('clear')" 
+py_fetch_yt "url" 0   
 
+#load dataset/corpus and setup for lua searches 
 query_comments platform youtube
 query_comments top 8
 query_comments questions
@@ -11,7 +13,7 @@ query_comments platform youtube
 lua_scan {%?%?}
 lua_scan {%d+,%d+}
 
-query_comments search fasting
+query_comments search impeachment
 query_comments search isometric
 lua_scan {%d+/%d+}
 
@@ -25,3 +27,8 @@ proc hy_eval {hy_code {ns scraper_ns}} {
     set py_call "eval_hy([py_quote $hy_code], ensure_module([py_quote $ns]))"
     py_eval $py_call
 }
+
+py_exec {q = df[df["is_question"] & df["text"].str.contains("why", case=False, regex=False)]; q.to_json("why_questions.jsonl", orient="records", lines=True, force_ascii=False); result = f"Saved {len(q)} rows to why_questions.jsonl"}
+# Ways to get lua source files s
+lua_source ./luaS/slice_corpus.lua
+lua_exec { local f = assert(loadfile('./luaS/slice_corpus.lua')); return f() }

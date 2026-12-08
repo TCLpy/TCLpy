@@ -22,6 +22,11 @@ def _get_tkinter_interp():
     return _tkinter_interp
 
 
+def get_interp():
+    """Return the initialized Tkinter Tcl interpreter instance."""
+    return _get_tkinter_interp()
+
+
 def _get_lua_runtime():
     global _lua_runtime
     if _lua_runtime is None:
@@ -179,11 +184,8 @@ def execute_tcl(source: str, env: dict = None) -> str:
     if env is not None:
         _env.update(env)
 
-    interp = _get_tkinter_interp()
+    interp = get_interp()
     s = source.strip()
-    if s.startswith("{") and s.endswith("}"):
-        s = s[1:-1].strip()
-
     if not s:
         return ""
 

@@ -1,4 +1,4 @@
-from .runtime import execute_tcl, tclpy_banner
+from .runtime import execute_tcl, tclpy_banner, get_interp
 
 import os
 import sys
@@ -7,7 +7,7 @@ import sys
 if sys.platform == "win32":
     _python_dir = os.path.dirname(sys.executable)
     _dlls_dir = os.path.join(_python_dir, "DLLs")
-    
+
     # Register DLL directories for Python 3.8+ security rules
     if hasattr(os, "add_dll_directory"):
         try:
@@ -16,13 +16,13 @@ if sys.platform == "win32":
                 os.add_dll_directory(_dlls_dir)
         except OSError:
             pass
-            
+
     # Set default Tcl/Tk library environment paths if not already defined
     if "TCL_LIBRARY" not in os.environ:
         _tcl_lib = os.path.join(_python_dir, "tcl", "tcl8.6")
         if os.path.exists(_tcl_lib):
             os.environ["TCL_LIBRARY"] = _tcl_lib
-            
+
     if "TK_LIBRARY" not in os.environ:
         _tk_lib = os.path.join(_python_dir, "tcl", "tk8.6")
         if os.path.exists(_tk_lib):
@@ -40,6 +40,7 @@ def eval(source: str = None, env: dict = None) -> any:
         env = {}
     return execute_tcl(source, env)
 
+
 def source(filepath: str, env: dict = None) -> any:
     """
     Load and execute a .tcl script file within an optional Python environment dict.
@@ -49,6 +50,7 @@ def source(filepath: str, env: dict = None) -> any:
     with open(filepath, "r", encoding="utf-8") as f:
         content = f.read()
     return execute_tcl(content, env)
+
 
 # Flat shorthand aliases for clean functional workflows
 tcl = eval
